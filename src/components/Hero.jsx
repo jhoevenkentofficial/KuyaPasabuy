@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ShoppingBag, Coffee, MapPin, ArrowRight, MessageCircle } from 'lucide-react';
+import { Coffee, MapPin, ArrowRight, MessageCircle } from 'lucide-react';
 
 const Hero = () => {
   return (

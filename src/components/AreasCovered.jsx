@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { MapPin, Navigation, Compass, AlertCircle } from 'lucide-react';
+import { MapPin, AlertCircle } from 'lucide-react';
 
 const locations = [
   {

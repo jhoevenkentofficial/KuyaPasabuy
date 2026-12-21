@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { MessageSquare, MessageCircle, Phone, Facebook, Sparkles } from 'lucide-react';
+import { MessageCircle, Phone, Facebook, Sparkles } from 'lucide-react';
 
 const ContactCTA = () => {
   return (

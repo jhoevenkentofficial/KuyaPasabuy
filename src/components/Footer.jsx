@@ -1,4 +1,4 @@
-import { ShoppingBag, Facebook, MessageCircle, Phone, MapPin } from 'lucide-react';
+import { Facebook, MessageCircle, Phone, MapPin } from 'lucide-react';
 
 const Footer = () => {
   return (

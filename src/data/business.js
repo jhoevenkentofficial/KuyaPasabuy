@@ -1,0 +1,20 @@
+export const business = {
+  name: 'Kuya Pasabuy',
+  displayName: 'KuyaPasabuy',
+  phoneDisplay: '0916 760 6652',
+  phoneTel: '+639167606652',
+  whatsapp: 'https://wa.me/639167606652',
+  facebook: 'https://www.facebook.com/profile.php?id=61580970481055',
+  messenger: 'https://m.me/61580970481055',
+  serviceAreas: [
+    'Pacifico',
+    'Burgos',
+    'San Isidro',
+    'Santa Monica',
+    'Alegria',
+    'Pilar',
+    'Del Carmen',
+    'Dapa',
+    'General Luna',
+  ],
+};
