@@ -53,9 +53,13 @@ Menu prices and detailed catalogs were not invented. Restaurant records and desc
 
 - `npm run lint`: passed
 - `npm run build`: passed
-- Development route smoke test: `/restaurants` loaded successfully
-- Desktop browser snapshot: completed
-- Mobile-specific and automated Lighthouse testing: not completed
+- Desktop screenshots: homepage and restaurant directory inspected
+- Mobile screenshots: homepage, restaurant directory, restaurant detail, menus, contact, how-to-order, and about captured
+- Responsive overflow test: 320px, 375px, 390px, 430px, 768px, 1024px, 1440px, and 1920px
+- Horizontal overflow result: no overflow detected on homepage, restaurant directory, restaurant detail, menus, or contact routes
+- Automated Lighthouse testing: not completed
+- Preview pull request: https://github.com/jhoevenkentofficial/KuyaPasabuy/pull/1
+- Preview deployment: https://kuya-pasabuy-6d7nevpay-kents-projects-ee29f6d9.vercel.app
 
 ## Remaining Work
 
