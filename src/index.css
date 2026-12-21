@@ -36,6 +36,25 @@
 }
 
 @layer utilities {
+  .hero-enter {
+    animation: hero-arrive 420ms ease-out both;
+  }
+
+  @keyframes hero-arrive {
+    from {
+      transform: translateY(8px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-enter {
+      animation: none;
+    }
+  }
+
   .section-label {
     @apply mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#2563eb];
   }

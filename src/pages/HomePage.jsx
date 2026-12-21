@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import {
-  ArrowRight, CalendarRange, CheckCircle2, Coffee, HeartHandshake, MapPin,
+  ArrowRight, Bike, CalendarRange, CheckCircle2, Coffee, HeartHandshake, MapPin,
   MessageCircle, Phone, Search, ShoppingBag, ShieldCheck, Utensils, UtensilsCrossed, Zap,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import RestaurantCard from '../components/RestaurantCard';
 import { restaurants, cuisineFilters } from '../data/restaurants';
 import { business } from '../data/business';
@@ -24,66 +24,105 @@ const faqs = [
 
 export default function HomePage() {
   const [query, setQuery] = useState('');
+  const navigate = useNavigate();
   const results = useMemo(() => restaurants.filter((item) =>
     `${item.name} ${item.location} ${item.cuisine.join(' ')}`.toLowerCase().includes(query.toLowerCase())
   ).slice(0, 4), [query]);
 
   return (
     <>
-      <section className="relative overflow-hidden bg-slate-950">
-        <div className="grid min-h-[560px] lg:grid-cols-[58%_42%]">
-          <div className="relative z-10 flex items-center px-4 py-16 sm:px-6 lg:px-[max(24px,calc((100vw-1240px)/2))]">
-            <div className="max-w-[650px] text-white">
-              <p className="mb-5 inline-flex rounded-full border border-blue-300/30 bg-blue-500/15 px-4 py-2 text-xs font-bold uppercase tracking-[.14em] text-blue-100">
-                Local food delivery in Siargao
-              </p>
-              <h1 className="max-w-[620px] font-heading text-[42px] font-extrabold leading-[1.05] sm:text-5xl lg:text-[64px]">
-                Fast & Reliable <span className="text-blue-300">Food Delivery</span> Around North Siargao
-              </h1>
-              <p className="mt-6 max-w-[560px] text-base leading-8 text-slate-100 sm:text-lg">
-                Craving local flavors or your favorite café coffee? We bring it straight to your doorstep, hassle-free and always on time.
-              </p>
-              <div className="mt-8 max-w-[560px]">
-                <div className="flex min-h-14 items-center rounded-xl border border-white/10 bg-white p-1.5 shadow-2xl">
-                  <Search className="ml-3 shrink-0 text-slate-500" size={20} />
-                  <input
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                    className="min-w-0 flex-1 px-3 text-sm font-medium text-slate-950 outline-none"
-                    placeholder="Search restaurants or cuisine"
-                    aria-label="Search restaurants"
-                  />
-                  <Link to={`/restaurants${query ? `?search=${encodeURIComponent(query)}` : ''}`} className="hidden min-h-11 items-center rounded-lg bg-blue-700 px-5 text-sm font-bold text-white sm:flex">
-                    Browse
-                  </Link>
+      <section className="overflow-hidden border-b border-[#e9e3d6] bg-[#fbf8f0]">
+        <div className="mx-auto grid min-h-[620px] max-w-[1240px] items-center gap-8 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-12 lg:py-8">
+          <div className="hero-enter relative z-10 w-full min-w-0 max-w-[620px]">
+            <p className="mb-4 inline-flex items-center gap-2 text-sm font-bold tracking-wide text-blue-800">
+              <span className="h-2 w-2 rounded-full bg-blue-700" />
+              Your Local Food Delivery Service in Siargao
+            </p>
+            <h1 className="font-heading text-[32px] font-extrabold leading-[1.12] tracking-tight text-slate-950 min-[375px]:text-[36px] sm:text-5xl lg:text-[56px]">
+              Your <span className="text-blue-700">Favorite Food,</span>
+              <br className="hidden sm:block" /> Delivered to Your <span className="text-blue-700">Doorstep.</span>
+            </h1>
+            <p className="mt-5 max-w-[560px] text-base leading-7 text-slate-700 sm:text-lg sm:leading-8">
+              Discover local restaurants, explore delicious food menus, and enjoy convenient food delivery around Pacifico and North Siargao with Kuya Pasabuy.
+            </p>
+
+            <form
+              className="relative mt-6 max-w-[540px]"
+              role="search"
+              onSubmit={(event) => {
+                event.preventDefault();
+                navigate(`/restaurants${query.trim() ? `?search=${encodeURIComponent(query.trim())}` : ''}`);
+              }}
+            >
+              <div className="flex min-h-14 items-center rounded-xl border border-slate-300 bg-white px-2 shadow-[0_6px_20px_rgba(15,23,42,.06)] focus-within:border-blue-700 focus-within:ring-2 focus-within:ring-blue-700/15">
+                <Search className="ml-2 shrink-0 text-slate-500" size={20} aria-hidden="true" />
+                <input
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  className="min-w-0 flex-1 bg-transparent px-3 py-3 text-base text-slate-950 outline-none placeholder:text-slate-500"
+                  placeholder="Search restaurants or cuisine"
+                  aria-label="Search restaurants or cuisine"
+                />
+                <button type="submit" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-700 text-white transition hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800" aria-label="Search restaurants">
+                  <ArrowRight size={19} />
+                </button>
+              </div>
+              {query && (
+                <div className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 text-slate-950 shadow-xl">
+                  {results.length ? results.map((item) => (
+                    <Link key={item.id} to={`/restaurants/${item.slug}`} className="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-bold text-slate-900 hover:bg-slate-100">
+                      <span>{item.name}</span><span className="ml-3 text-xs font-semibold text-slate-600">{item.location}</span>
+                    </Link>
+                  )) : <p className="px-3 py-3 text-sm text-slate-700">No matching restaurants yet.</p>}
                 </div>
-                {query && (
-                  <div className="mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 text-slate-950 shadow-xl">
-                    {results.length ? results.map((item) => (
-                      <Link key={item.id} to={`/restaurants/${item.slug}`} className="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-bold text-slate-900 hover:bg-slate-100">
-                        <span>{item.name}</span><span className="ml-3 text-xs text-slate-600">{item.location}</span>
-                      </Link>
-                    )) : <p className="px-3 py-3 text-sm text-slate-600">No matching restaurants yet.</p>}
-                  </div>
-                )}
-              </div>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Link to="/restaurants" className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 text-sm font-bold text-white shadow-lg transition hover:bg-blue-500">
-                  Browse Restaurants <ArrowRight size={18} />
-                </Link>
-                <a href={`tel:${business.phoneTel}`} className="flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-6 text-sm font-bold text-white transition hover:bg-white hover:text-slate-950">
-                  <Phone size={18} /> Call to Order
-                </a>
-              </div>
+              )}
+            </form>
+
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+              <Link to="/restaurants" className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-blue-700 px-6 text-sm font-bold text-white shadow-md transition hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+                Explore Restaurants <ArrowRight size={18} />
+              </Link>
+              <a href={`tel:${business.phoneTel}`} className="flex min-h-12 items-center justify-center gap-2 rounded-lg border border-blue-800 bg-white px-6 text-sm font-bold text-blue-900 transition hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+                <Phone size={18} /> Call to Order
+              </a>
             </div>
+
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-slate-700">
+              <li className="flex items-center gap-2"><CheckCircle2 size={17} className="text-blue-700" /> Local Food Delivery</li>
+              <li className="flex items-center gap-2"><Phone size={16} className="text-blue-700" /> Easy Phone Ordering</li>
+              <li className="flex items-center gap-2"><MapPin size={17} className="text-blue-700" /> Pacifico & North Siargao</li>
+            </ul>
           </div>
-          <div className="relative hidden min-h-[560px] lg:block">
-            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=84" alt="A selection of freshly prepared food ready for delivery" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
-            <div className="absolute inset-0 bg-slate-950/15" />
-            <div className="absolute bottom-8 left-8 right-8 rounded-2xl border border-white/50 bg-white p-4 shadow-2xl">
-              <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-100 text-blue-700"><MapPin size={21} /></span>
-                <div><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Delivering around</p><p className="mt-1 font-heading text-base font-extrabold text-slate-950">Pacifico & North Siargao</p></div>
+
+          <div className="hero-enter relative mx-auto w-full min-w-0 max-w-[560px] lg:pl-2">
+            <div className="absolute -right-4 -top-4 h-20 w-20 rounded-full border-[10px] border-[#e8f0fc] sm:-right-5 sm:-top-5 sm:h-24 sm:w-24" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-2xl border-[5px] border-white bg-white shadow-[0_18px_48px_rgba(15,23,42,.14)]">
+              <img
+                src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=85"
+                alt="Freshly prepared food served at a local island table"
+                className="h-[250px] w-full object-cover sm:h-[320px] lg:h-[390px]"
+                fetchPriority="high"
+              />
+            </div>
+            <div className="mt-3 grid grid-cols-[64px_64px_1fr] items-stretch gap-2 sm:grid-cols-[104px_104px_1fr] sm:gap-3">
+              <img
+                src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=300&q=80"
+                alt="Colorful smoothie bowl"
+                className="h-[76px] w-full rounded-lg object-cover sm:h-[88px]"
+                loading="lazy"
+              />
+              <img
+                src="https://images.unsplash.com/photo-1617347454431-f49d7ff5c3b1?auto=format&fit=crop&w=300&q=80"
+                alt="Local delivery rider ready to deliver an order"
+                className="h-[76px] w-full rounded-lg object-cover sm:h-[88px]"
+                loading="lazy"
+              />
+              <div className="flex min-w-0 items-center gap-2 rounded-lg border border-[#d9e3f2] bg-white px-2.5 py-2 sm:gap-3 sm:px-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-800 sm:h-11 sm:w-11"><Bike size={21} /></span>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase leading-4 tracking-wide text-slate-600 sm:text-xs">Delivery coverage</p>
+                  <p className="mt-0.5 text-xs font-extrabold leading-4 text-slate-950 sm:text-sm">Pacifico & North Siargao</p>
+                </div>
               </div>
             </div>
           </div>
