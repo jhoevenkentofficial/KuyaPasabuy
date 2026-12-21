@@ -6,6 +6,7 @@ export const business = {
   whatsapp: 'https://wa.me/639167606652',
   facebook: 'https://www.facebook.com/profile.php?id=61580970481055',
   messenger: 'https://m.me/61580970481055',
+  tagline: 'Fast & Reliable Food Delivery Around North Siargao',
   serviceAreas: [
     'Pacifico',
     'Burgos',

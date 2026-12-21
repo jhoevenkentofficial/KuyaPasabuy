@@ -26,8 +26,8 @@ export default function RestaurantsPage() {
   return (
     <section className="mx-auto max-w-[1240px] px-4 py-12 sm:px-6">
       <div className="mb-8"><p className="section-label">Restaurant directory</p><h1 className="section-title text-4xl">Restaurants in Siargao</h1><p className="mt-3 max-w-2xl text-slate-600">Browse local dining options. Menus and availability must be confirmed before ordering.</p></div>
-      <div className="mb-8 grid gap-3 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-[1fr_220px_220px]">
-        <label className="flex min-h-12 items-center gap-3 rounded-xl bg-slate-100 px-4"><Search size={18} className="text-slate-400" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search restaurants" className="w-full bg-transparent text-sm outline-none" /></label>
+      <div className="mb-8 grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-[1fr_220px_220px]">
+        <label className="flex min-h-12 items-center gap-3 rounded-lg bg-slate-100 px-4"><Search size={18} className="text-slate-500" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search restaurants" className="w-full bg-transparent text-sm text-slate-950 outline-none" /></label>
         <select value={cuisine} onChange={(event) => updateParam('cuisine', event.target.value)} className="min-h-12 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold"><option value="">All cuisines</option>{cuisineFilters.map((item) => <option key={item}>{item}</option>)}</select>
         <select value={location} onChange={(event) => updateParam('location', event.target.value)} className="min-h-12 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold"><option value="">All locations</option>{locationFilters.map((item) => <option key={item}>{item}</option>)}</select>
       </div>

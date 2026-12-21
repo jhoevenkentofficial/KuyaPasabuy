@@ -4,6 +4,19 @@
 
 The React/Vite website has been converted from a single static landing page into a multi-page restaurant discovery experience. The implementation uses client-side routing and centralized static data.
 
+## UI/UX Refinement
+
+- Restored the original island delivery tagline and local-service messaging.
+- Rebuilt the homepage hero with a readable dark-to-image layout and prominent restaurant and call actions.
+- Restored the original food delivery, café, pasabuy, and day-ahead General Luna service descriptions.
+- Restored coverage-area information, direct WhatsApp/SMS/Facebook contact options, and local advantages.
+- Added clearer homepage introduction, service, coverage, ordering, FAQ, and contact sections.
+- Improved restaurant card contrast, cuisine metadata, menu verification status, and direct call/view actions.
+- Improved menu and restaurant filtering with smaller-screen-friendly controls.
+- Replaced excessive rounded-card presentation with restrained cards and stronger borders.
+- Added a compact mobile call-to-order bar and reduced floating-button obstruction.
+- Improved shared navigation, footer contrast, and mobile menu behavior.
+
 ## Pages
 
 - `/`

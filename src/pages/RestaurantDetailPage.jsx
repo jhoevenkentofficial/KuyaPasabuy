@@ -1,4 +1,5 @@
 import { ArrowLeft, MapPin, Phone } from 'lucide-react';
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { restaurants } from '../data/restaurants';
 import RestaurantCard from '../components/RestaurantCard';
@@ -7,14 +8,19 @@ import { business } from '../data/business';
 export default function RestaurantDetailPage() {
   const { slug } = useParams();
   const restaurant = restaurants.find((item) => item.slug === slug);
+  useEffect(() => {
+    if (restaurant) {
+      document.title = `${restaurant.name} Menu & Delivery | Kuya Pasabuy Siargao`;
+    }
+  }, [restaurant]);
   if (!restaurant) return <section className="mx-auto max-w-[1240px] px-4 py-20 text-center"><h1 className="text-3xl font-bold">Restaurant not found</h1><Link className="mt-5 inline-block text-[#2563eb]" to="/restaurants">Back to restaurants</Link></section>;
 
   const related = restaurants.filter((item) => item.id !== restaurant.id).slice(0, 3);
   return (
     <>
-      <section className="relative h-[360px] overflow-hidden bg-slate-900">
-        <img src={restaurant.image} alt={`Representative dining atmosphere for ${restaurant.name}`} className="absolute inset-0 h-full w-full object-cover opacity-65" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-slate-950/10" />
+      <section className="relative h-[300px] overflow-hidden bg-slate-950 sm:h-[360px]">
+        <img src={restaurant.image} alt={`Dining atmosphere associated with ${restaurant.name}`} className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(15,23,42,.92),rgba(15,23,42,.45)_58%,rgba(15,23,42,.18))]" />
         <div className="relative mx-auto flex h-full max-w-[1240px] items-end px-4 pb-10 sm:px-6">
           <div className="text-white"><Link to="/restaurants" className="mb-5 inline-flex items-center gap-2 text-sm font-bold text-white/80"><ArrowLeft size={16} /> Restaurants</Link><h1 className="font-heading text-4xl font-extrabold sm:text-5xl">{restaurant.name}</h1><p className="mt-3 flex items-center gap-2 text-sm font-semibold"><MapPin size={17} /> {restaurant.location}</p></div>
         </div>
